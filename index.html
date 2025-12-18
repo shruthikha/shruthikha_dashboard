@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>n8n Automation Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: linear-gradient(135deg, #8a9a7b 0%, #6b7c59 100%);
+            color: #2d2d2d;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px 60px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #f4e8d0;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #e8dcc4;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* Workflow Grid */
+        .workflows {
+            padding: 40px 0 80px;
+        }
+
+        .workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            animation: slideUp 1s ease-out 0.3s both;
+        }
+
+        /* Workflow Card */
+        .workflow-card {
+            background: linear-gradient(135deg, #d4a574 0%, #c69c6d 100%);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .workflow-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #8a6f47 0%, #6b7c59 100%);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .workflow-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(107, 124, 89, 0.35);
+            background: linear-gradient(135deg, #ddb184 0%, #d4a574 100%);
+        }
+
+        .workflow-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .workflow-card h3 {
+            font-size: 1.5rem;
+            color: #2d3e1f;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .workflow-card p {
+            color: #3d4a2c;
+            font-size: 1rem;
+            margin-bottom: 24px;
+            line-height: 1.7;
+        }
+
+        /* Button */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #6b7c59 0%, #556647 100%);
+            color: #f4e8d0;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(244, 232, 208, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(107, 124, 89, 0.4);
+            background: linear-gradient(135deg, #7a8d67 0%, #6b7c59 100%);
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #888;
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(107, 124, 89, 0.1);
+        }
+
+        .footer span {
+            color: #6b7c59;
+            font-weight: 500;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Staggered card animations */
+        .workflow-card:nth-child(1) { animation: slideUp 0.6s ease-out 0.1s both; }
+        .workflow-card:nth-child(2) { animation: slideUp 0.6s ease-out 0.2s both; }
+        .workflow-card:nth-child(3) { animation: slideUp 0.6s ease-out 0.3s both; }
+        .workflow-card:nth-child(4) { animation: slideUp 0.6s ease-out 0.4s both; }
+        .workflow-card:nth-child(5) { animation: slideUp 0.6s ease-out 0.5s both; }
+        .workflow-card:nth-child(6) { animation: slideUp 0.6s ease-out 0.6s both; }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .workflow-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .workflow-card {
+                padding: 24px;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .workflow-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="container">
+            <h1>n8n Automation Dashboard</h1>
+            <p>A curated collection of intelligent workflows built with n8n</p>
+        </div>
+    </div>
+
+    <div class="workflows">
+        <div class="container">
+            <div class="workflow-grid">
+                <div class="workflow-card">
+                    <h3>YouTube Video Summariser</h3>
+                    <p>Automatically summarizes long YouTube videos into concise, readable insights using AI.</p>
+                    <a href="https://shruthikha123.app.n8n.cloud/workflow/3Qcv1FQodPVlDmAQ" class="btn" target="_blank" rel="noopener">
+                        <span>Open Workflow</span>
+                    </a>
+                </div>
+
+                <div class="workflow-card">
+                    <h3>Login Credential Bypasser</h3>
+                    <p>Demonstrates automated credential handling and login flow bypassing for testing and automation scenarios.</p>
+                    <a href="https://shruthikha123.app.n8n.cloud/workflow/XuL9gPoMTdQbkjJj" class="btn" target="_blank" rel="noopener">
+                        <span>Open Workflow</span>
+                    </a>
+                </div>
+
+                <div class="workflow-card">
+                    <h3>Dual-LLM Output Summariser</h3>
+                    <p>Takes responses from two different LLMs and produces a clean, unified summary.</p>
+                    <a href="https://shruthikha123.app.n8n.cloud/workflow/Qw2MFqyCsWeuHwKb" class="btn" target="_blank" rel="noopener">
+                        <span>Open Workflow</span>
+                    </a>
+                </div>
+
+                <div class="workflow-card">
+                    <h3>AI Job Searcher & Resume Assistant</h3>
+                    <p>Reads resume, searches for jobs matching skills, creates a table of job links, suggests resume improvements, and generates a personalized cover letter.</p>
+                    <a href="https://shruthikha123.app.n8n.cloud/workflow/yBolrHH3IEupCuWq" class="btn" target="_blank" rel="noopener">
+                        <span>Open Workflow</span>
+                    </a>
+                </div>
+
+                <div class="workflow-card">
+                    <h3>Chat With Database (Plain English)</h3>
+                    <p>Enables chatting with a database using simple English queries and returns structured outputs.</p>
+                    <a href="https://shruthikha098.app.n8n.cloud/workflow/OFwvRiskkDORke94" class="btn" target="_blank" rel="noopener">
+                        <span>Open Workflow</span>
+                    </a>
+                </div>
+
+                <div class="workflow-card">
+                    <h3>AI Investor Mindset Analyzer</h3>
+                    <p>Simulates thinking like Warren Buffett and Bill Ackman. Given a stock, it analyzes historical data and suggests whether to invest or not.</p>
+                    <a href="https://shruthikha098.app.n8n.cloud/workflow/Qv7uVH9PgoI8b2rj" class="btn" target="_blank" rel="noopener">
+                        <span>Open Workflow</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Built by <span>Shruthikha</span> | Powered by n8n & AI</p>
+    </div>
+</body>
+</html>
